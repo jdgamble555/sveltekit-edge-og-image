@@ -1,9 +1,9 @@
+import adapter from '@sveltejs/adapter-cloudflare';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vitest/config';
-import cloudflareModules from '@cf-wasm/plugins/vite-additional-modules';
-
+import { defineConfig } from 'vite';
 
 export default defineConfig({
 	ssr: {
@@ -11,8 +11,7 @@ export default defineConfig({
 	},
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
-		devtoolsJson(),
-		cloudflareModules({ target: "edge-light" })
+		sveltekit({ preprocess: vitePreprocess(), adapter: adapter() }),
+		devtoolsJson()
 	]
 });

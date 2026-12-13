@@ -5,12 +5,11 @@ import { html } from 'satori-html';
 
 export const prerender = false;
 
-
 export const ImageResponse = async <T extends Record<string, unknown>>(
-    component: Component<T>,
-    options?: ConstructorParameters<typeof OGImageResponse>['1'],
-    props?: T
+	component: Component<T>,
+	options?: ConstructorParameters<typeof OGImageResponse>['1'],
+	props?: T
 ) => {
-    const result = render(component as Component, { props });
-    return await OGImageResponse.async(html(result.body), options);
+	const result = render(component as Component, { props });
+	return await OGImageResponse.async(html(result.body), options);
 };
